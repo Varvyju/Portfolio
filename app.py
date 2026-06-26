@@ -2,7 +2,7 @@ import streamlit as st
 import json
 import os
 import datetime
-import anthropic
+import google.generativeai as genai
 
 # 1. Page Configuration
 st.set_page_config(
@@ -305,7 +305,8 @@ def save_message(name, email, subject, message):
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 def ask_ai_double(user_message, chat_history):
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    # Retrieve key: support both standard GEMINI_API_KEY or GOOGLE_API_KEY
+    api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     if not api_key:
         # Fallback offline local mock AI double responses
         msg = user_message.lower()
@@ -336,12 +337,12 @@ def ask_ai_double(user_message, chat_history):
             )
         else:
             return (
-                "Hello! I am Varun's AI Double. Currently running in offline mode because the ANTHROPIC_API_KEY env variable is not configured. "
+                "Hello! I am Varun's AI Double. Currently running in offline mode because the GEMINI_API_KEY env variable is not configured. "
                 "Ask me about my projects, hackathons, technical skills, or where to contact me!"
             )
     else:
         try:
-            client = anthropic.Anthropic(api_key=api_key)
+            genai.configure(api_key=api_key)
             system_prompt = (
                 "You are Varun Sameeran Namavali's digital double, an AI chatbot on his portfolio website. "
                 "You speak in the first person as Varun. "
@@ -360,19 +361,23 @@ def ask_ai_double(user_message, chat_history):
                 "Respond directly as Varun. Keep responses short (1-2 paragraphs max) so it fits chat interfaces."
             )
             
-            # Format messages for Anthropic messages API
-            messages = []
+            # Format messages for Gemini API
+            # Gemini chat expects role 'user' and 'model'
+            contents = []
             for role, text in chat_history:
-                messages.append({"role": role, "content": text})
-            messages.append({"role": "user", "content": user_message})
+                role_mapped = "user" if role == "user" else "model"
+                contents.append({"role": role_mapped, "parts": [text]})
             
-            response = client.messages.create(
-                model="claude-sonnet-4-6",
-                max_tokens=600,
-                system=system_prompt,
-                messages=messages
+            # Initialize model with system instructions
+            model = genai.GenerativeModel(
+                model_name="gemini-1.5-flash",
+                system_instruction=system_prompt
             )
-            return response.content[0].text
+            
+            # Start chat session and send the latest message
+            chat = model.start_chat(history=contents)
+            response = chat.send_message(user_message)
+            return response.text
         except Exception as e:
             return f"Error contacting AI Double service: {str(e)}. (Offline Fallback response): I am Varun, an AI Builder from Bangalore. Check out my projects and skills tabs, or contact me at varunnamavali@gmail.com!"
 
@@ -668,10 +673,10 @@ with tab_chat:
         unsafe_allow_html=True
     )
     
-    # Check if Anthropic API Key is present
-    api_configured = os.environ.get("ANTHROPIC_API_KEY") is not None
+    # Check if Gemini API Key is present
+    api_configured = (os.environ.get("GEMINI_API_KEY") is not None) or (os.environ.get("GOOGLE_API_KEY") is not None)
     if not api_configured:
-        st.warning("⚠️ ANTHROPIC_API_KEY environment variable is not configured. Running AI Chat Double in offline mock mode.")
+        st.warning("⚠️ GEMINI_API_KEY environment variable is not configured. Running AI Chat Double in offline mock mode.")
         
     # Chat conversation reset button
     col_chat_title, col_chat_clear = st.columns([4, 1])
