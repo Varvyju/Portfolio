@@ -1,0 +1,536 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,300&family=Clash+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  --bg:       #050a18;
+  --surface:  #0d1426;
+  --border:   #1e2d4a;
+  --indigo:   #6366f1;
+  --indigo-dim: rgba(99,102,241,0.12);
+  --amber:    #f59e0b;
+  --amber-dim: rgba(245,158,11,0.10);
+  --emerald:  #10b981;
+  --emerald-dim: rgba(16,185,129,0.10);
+  --rose:     #f43f5e;
+  --text:     #e2e8f0;
+  --muted:    #64748b;
+  --faint:    #1a2540;
+}
+
+/* ── Streamlit Base Overrides ── */
+.stApp {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+/* Grid overlay background */
+.stApp::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(99,102,241,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Container limits */
+.block-container {
+  max-width: 1200px !important;
+  padding-top: 3rem !important;
+  padding-bottom: 6rem !important;
+  z-index: 1;
+}
+
+/* Streamlit Header hide option */
+header {
+  background: rgba(5,10,24,0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* ── Typography & Global Elements ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Clash Display', 'Inter', sans-serif !important;
+  color: #ffffff !important;
+}
+
+p, span, li, label, div {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Accent texts */
+.text-accent-indigo { color: var(--indigo); }
+.text-accent-amber { color: var(--amber); }
+.text-accent-emerald { color: var(--emerald); }
+.text-accent-rose { color: var(--rose); }
+
+/* ── Custom Component: Terminal Emulator ── */
+.terminal-window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0;
+  width: 100%;
+  box-shadow: 0 0 80px rgba(99,102,241,0.08), 0 20px 60px rgba(0,0,0,0.5);
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.term-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+.term-dot { width: 10px; height: 10px; border-radius: 50%; }
+.term-dot.r { background: #f43f5e; }
+.term-dot.y { background: var(--amber); }
+.term-dot.g { background: var(--emerald); }
+.term-title {
+  margin-left: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.term-body { 
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.term-line {
+  display: flex; align-items: flex-start;
+  margin-bottom: 4px;
+}
+.term-prompt { color: var(--indigo); margin-right: 10px; flex-shrink: 0; }
+.term-out    { color: var(--text); }
+.term-out.amber   { color: var(--amber); }
+.term-out.emerald { color: var(--emerald); }
+.term-out.muted   { color: var(--muted); }
+.cursor {
+  display: inline-block;
+  width: 8px; height: 14px;
+  background: var(--indigo);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1.1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Custom UI Section Headers ── */
+.custom-header {
+  display: flex; align-items: center; gap: 20px;
+  margin-top: 40px;
+  margin-bottom: 30px;
+}
+.custom-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--indigo);
+  letter-spacing: 2px;
+}
+.custom-title {
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  color: #fff;
+  letter-spacing: -1px;
+  margin: 0 !important;
+}
+.custom-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+/* ── Custom Cards (Projects) ── */
+.proj-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+  margin-bottom: 16px;
+}
+.proj-card:hover {
+  border-color: var(--indigo);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(99,102,241,0.12);
+}
+
+.proj-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--indigo);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.proj-card:hover::before { transform: scaleX(1); }
+
+.proj-card.amber-accent::before { background: var(--amber); }
+.proj-card.emerald-accent::before { background: var(--emerald); }
+.proj-card.rose-accent::before { background: var(--rose); }
+
+.proj-card.featured {
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(99,102,241,0.05) 100%);
+  border: 1px solid rgba(99,102,241,0.3);
+}
+
+.proj-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid;
+  display: inline-block;
+  margin-bottom: 14px;
+  border-radius: 3px;
+}
+.proj-badge.win    { color: var(--amber);   border-color: var(--amber);   background: var(--amber-dim); }
+.proj-badge.gsoc   { color: var(--emerald); border-color: var(--emerald); background: var(--emerald-dim); }
+.proj-badge.live   { color: var(--indigo);  border-color: var(--indigo);  background: var(--indigo-dim); }
+.proj-badge.ai     { color: var(--rose);    border-color: var(--rose);    background: rgba(244,63,94,0.08); }
+
+.proj-title {
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  color: #fff;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.proj-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.proj-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 16px;
+}
+.proj-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  background: var(--faint);
+  padding: 2px 7px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.proj-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--indigo);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  display: inline-flex; align-items: center; gap: 6px;
+  border-bottom: 1px solid rgba(99,102,241,0.3);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.proj-link:hover { color: #818cf8; border-color: #818cf8; }
+.proj-link.amber-link {
+  color: var(--amber); border-bottom-color: rgba(245,158,11,0.3);
+}
+.proj-link.amber-link:hover { color: #fbbf24; border-color: #fbbf24; }
+
+/* Hackathon metric pill */
+.metric-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--faint);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+.metric-val {
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--amber);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+.metric-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ── Custom Timeline ── */
+.hack-item {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 10px;
+  border-radius: 6px;
+  transition: background 0.2s, border-color 0.2s;
+}
+.hack-item:hover {
+  background: rgba(99,102,241,0.03);
+  border-color: var(--indigo);
+}
+
+.hack-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.hack-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.hack-name {
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #fff;
+}
+.hack-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.hack-project {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--indigo);
+  margin-top: 6px;
+}
+
+.hack-result {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 10px;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 3px;
+}
+.hack-result.win  { background: var(--amber-dim);   color: var(--amber);   border: 1px solid var(--amber);   }
+.hack-result.top  { background: var(--indigo-dim);  color: var(--indigo);  border: 1px solid var(--indigo);  }
+.hack-result.sub  { background: var(--emerald-dim); color: var(--emerald); border: 1px solid var(--emerald); }
+
+/* ── Custom Skills ── */
+.skill-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 6px;
+  transition: border-color 0.2s;
+  margin-bottom: 16px;
+}
+.skill-group:hover { border-color: var(--indigo); }
+
+.skill-group-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--indigo);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(30,45,74,0.3);
+}
+.skill-item:last-child { border-bottom: none; }
+
+.skill-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+}
+.skill-bar-wrap {
+  width: 90px; height: 4px;
+  background: var(--faint);
+  position: relative; overflow: hidden;
+  border-radius: 2px;
+}
+.skill-bar {
+  position: absolute; top: 0; left: 0; height: 100%;
+  background: var(--indigo);
+  border-radius: 2px;
+}
+.skill-bar.amber  { background: var(--amber); }
+.skill-bar.emerald{ background: var(--emerald); }
+
+/* ── Stats Display Grid ── */
+.stats-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.stat-box {
+  flex: 1 1 180px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 6px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s, border-color 0.2s;
+}
+.stat-box:hover {
+  background: var(--indigo-dim);
+  border-color: var(--indigo);
+}
+.stat-num {
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 6px;
+  display: block;
+}
+.stat-num.indigo { color: var(--indigo); }
+.stat-num.amber { color: var(--amber); }
+.stat-num.emerald { color: var(--emerald); }
+.stat-num.rose { color: var(--rose); }
+
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ── Info Cards ── */
+.info-card {
+  background: var(--faint);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.info-card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--indigo);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.info-card-val {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 16px;
+  color: #fff;
+  font-weight: 600;
+}
+.info-card-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── Streamlit UI Elements Tweaking ── */
+/* Streamlit Buttons style to fit CLI / Theme */
+div.stButton > button {
+  background-color: transparent !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  padding: 8px 16px !important;
+  font-size: 12px !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  transition: all 0.2s ease-in-out !important;
+}
+div.stButton > button:hover {
+  border-color: var(--indigo) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 10px rgba(99,102,241,0.2) !important;
+}
+
+/* Chat Input Styling */
+div[data-testid="stChatInput"] {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+}
+div[data-testid="stChatInput"] textarea {
+  color: var(--text) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* Form Overrides (Terminal Input Form) */
+div[data-testid="stForm"] {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+/* Input Fields */
+div[data-testid="stTextInput"] input, div[data-testid="stTextArea"] textarea {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+div[data-testid="stTextInput"] input:focus, div[data-testid="stTextArea"] textarea:focus {
+  border-color: var(--indigo) !important;
+  box-shadow: 0 0 10px rgba(99,102,241,0.2) !important;
+}
+
+/* Message columns customization */
+div[data-testid="stChatMessage"] {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  margin-bottom: 12px !important;
+  padding: 12px 18px !important;
+}
+div[data-testid="stChatMessage"] p {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+
+/* Tabs customization */
+div[data-testid="stTabs"] button {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+div[data-testid="stTabs"] button[aria-selected="true"] {
+  color: var(--indigo) !important;
+}
+div[data-testid="stTabs"] [data-baseweb="tab-highlight-bar"] {
+  background-color: var(--indigo) !important;
+}
