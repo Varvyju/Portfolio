@@ -221,12 +221,7 @@ def render_project_card(proj):
     metric_html = ""
     if proj.get("metric"):
         m = proj["metric"]
-        metric_html = f'''
-        <div class="metric-pill">
-            <div class="metric-val">{m["val"]}</div>
-            <div class="metric-lbl">{m["lbl"]}</div>
-        </div>
-        '''
+        metric_html = f'<div class="metric-pill"><div class="metric-val">{m["val"]}</div><div class="metric-lbl">{m["lbl"]}</div></div>'
         
     tags_html = "".join([f'<span class="proj-tag">{tag}</span>' for tag in proj["tags"]])
     
@@ -239,55 +234,48 @@ def render_project_card(proj):
     if "amber" in accent_class or accent_class == "featured":
         link_class = "proj-link amber-link"
         
-    html = f'''
-    <div class="{card_class}">
-        {badge_html}
-        <div class="proj-title">{proj["title"]}</div>
-        {metric_html}
-        <div class="proj-desc">{proj["desc"]}</div>
-        <div class="proj-tags">
-            {tags_html}
-        </div>
-        <a class="{link_class}" href="{proj["link"]}" target="_blank">Explore project →</a>
-    </div>
-    '''
+    html = (
+        f'<div class="{card_class}">'
+        f'{badge_html}'
+        f'<div class="proj-title">{proj["title"]}</div>'
+        f'{metric_html}'
+        f'<div class="proj-desc">{proj["desc"]}</div>'
+        f'<div class="proj-tags">{tags_html}</div>'
+        f'<a class="{link_class}" href="{proj["link"]}" target="_blank">Explore project →</a>'
+        f'</div>'
+    )
     return html
 
 def render_hack_item(hack):
     result_class = hack.get("res_class", "sub")
-    html = f'''
-    <div class="hack-item">
-        <div class="hack-meta">
-            <div class="hack-name">{hack["name"]}</div>
-            <div class="hack-date">{hack["date"]}</div>
-        </div>
-        <div class="hack-desc">{hack["desc"]}</div>
-        <div class="hack-meta" style="margin-top: 8px; margin-bottom: 0;">
-            <div class="hack-project">{hack["project"]}</div>
-            <div class="hack-result {result_class}">{hack["result"]}</div>
-        </div>
-    </div>
-    '''
+    html = (
+        f'<div class="hack-item">'
+        f'<div class="hack-meta">'
+        f'<div class="hack-name">{hack["name"]}</div>'
+        f'<div class="hack-date">{hack["date"]}</div>'
+        f'</div>'
+        f'<div class="hack-desc">{hack["desc"]}</div>'
+        f'<div class="hack-meta" style="margin-top: 8px; margin-bottom: 0;">'
+        f'<div class="hack-project">{hack["project"]}</div>'
+        f'<div class="hack-result {result_class}">{hack["result"]}</div>'
+        f'</div>'
+        f'</div>'
+    )
     return html
 
 def render_skill_group(label, skills):
     items_html = ""
     for skill_name, val, bar_color in skills:
         color_class = f" {bar_color}" if bar_color else ""
-        items_html += f'''
-        <div class="skill-item">
-            <span class="skill-name">{skill_name}</span>
-            <div class="skill-bar-wrap">
-                <div class="skill-bar{color_class}" style="width: {val}%;"></div>
-            </div>
-        </div>
-        '''
-    html = f'''
-    <div class="skill-group">
-        <div class="skill-group-label">{label}</div>
-        {items_html}
-    </div>
-    '''
+        items_html += (
+            f'<div class="skill-item">'
+            f'<span class="skill-name">{skill_name}</span>'
+            f'<div class="skill-bar-wrap">'
+            f'<div class="skill-bar{color_class}" style="width: {val}%;"></div>'
+            f'</div>'
+            f'</div>'
+        )
+    html = f'<div class="skill-group"><div class="skill-group-label">{label}</div>{items_html}</div>'
     return html
 
 def save_message(name, email, subject, message):
